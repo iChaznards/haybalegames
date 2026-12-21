@@ -135,7 +135,13 @@
     let raf = 0, visible = true;
     const t0 = performance.now();
     const loop = n => { frame((n - t0) / 1000); raf = requestAnimationFrame(loop); };
-    const run = () => { cancelAnimationFrame(raf); if (!still.matches && visible && !hero.closest("[hidden]")) raf = requestAnimationFrame(loop); else frame(0); };
+    const vids = [...hero.querySelectorAll("video")];
+    const run = () => {
+      cancelAnimationFrame(raf);
+      const on = !still.matches && visible && !hero.closest("[hidden]");
+      vids.forEach(v => on ? v.play().catch(() => {}) : v.pause());
+      if (on) raf = requestAnimationFrame(loop); else frame(0);
+    };
     new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(hero);
     addEventListener("hashchange", run);
     still.addEventListener?.("change", run);
