@@ -40,6 +40,6 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 ## Link preview card
 
-`images/share.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
+`images/share-v3.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
 (Node + Playwright): each game's own screenshot and characters in its half. Run `node tools/share-card.js`, then copy
-`/tmp/card/share-split.jpg` over `images/share.jpg`.
+`/tmp/card/share-split.jpg` over `images/share-vN.jpg` (bump N on every change so Discord refetches).
