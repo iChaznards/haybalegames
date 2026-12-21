@@ -113,4 +113,32 @@
   };
   addEventListener("hashchange", route);
   route();
+
+  // ---------- home banner motion (off for reduced motion and while hidden) ----------
+  const hero = document.querySelector(".hero2");
+  if (hero) {
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const motes = [...Array(32)].map(() => ({x: rnd(), y: rnd(), z: 1.5 + rnd() * 3.5, sp: .012 + rnd() * .03, sw: 8 + rnd() * 22, ph: rnd() * 6.28, tw: .6 + rnd() * 1.4}));
+    const box = $("motes");
+    box.innerHTML = motes.map(m => '<i style="width:' + m.z.toFixed(1) + 'px;height:' + m.z.toFixed(1) + 'px"></i>').join("");
+    const dots = [...box.children], bgs = [...hero.querySelectorAll(".bg")], rays = [...hero.querySelectorAll(".rays")], chs = [...hero.querySelectorAll(".ch")];
+    const frame = t => {
+      const W = hero.clientWidth, H = hero.clientHeight;
+      bgs.forEach((b, i) => { const e = .5 - .5 * Math.cos(((t / 14 + i * .5) % 1) * 2 * Math.PI); b.style.transform = "scale(" + (1.04 + .05 * e) + ") translate(" + ((i ? -1 : 1) * e * 1.2) + "%," + (-e * .8) + "%)"; });
+      rays.forEach((r, i) => { r.style.transform = "translateX(" + Math.sin(t * .25 + i) * 30 + "px)"; r.style.opacity = .75 + .25 * Math.sin(t * .6 + i * 2); });
+      chs.forEach((c, i) => { const p = t * 2 * Math.PI / (2.6 + (i % 3) * .35) + i * 1.3; c.style.transform = "translateY(" + (Math.sin(p) * -3) + "px) scaleY(" + (1 + .012 * Math.sin(p)) + ") rotate(" + (Math.sin(p * .5) * .6) + "deg)"; });
+      dots.forEach((d, i) => { const m = motes[i]; const y = ((m.y - t * m.sp) % 1 + 1) % 1;
+        d.style.transform = "translate(" + (m.x * W + Math.sin(t * .7 + m.ph) * m.sw) + "px," + (y * H) + "px)"; d.style.opacity = (.35 + .55 * (.5 + .5 * Math.sin(t * m.tw + m.ph))).toFixed(2); });
+    };
+    window.setBannerT = frame;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0, visible = true;
+    const t0 = performance.now();
+    const loop = n => { frame((n - t0) / 1000); raf = requestAnimationFrame(loop); };
+    const run = () => { cancelAnimationFrame(raf); if (!still.matches && visible && !hero.closest("[hidden]")) raf = requestAnimationFrame(loop); else frame(0); };
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(hero);
+    addEventListener("hashchange", run);
+    still.addEventListener?.("change", run);
+    run();
+  }
 }

@@ -181,3 +181,36 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 
 .legal li{margin:0 0 12px}
 .legal a{font-weight:800}
 .legal code{font-size:15px;background:light-dark(#fbf1de,#2b2016);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+
+/* home banner: two game worlds, gently moving */
+.hero2{position:relative;height:clamp(460px,82vh,820px);overflow:hidden;background:#2b1a2a;--u:min(calc(clamp(460px,82vh,820px) / 100 * .78),.7vw)}
+.hero2 .pan{position:absolute;top:0;bottom:0;overflow:hidden;display:block;text-decoration:none}
+.hero2 .l{left:0;width:56%;clip-path:polygon(0 0,100% 0,calc(100% - 12vw) 100%,0 100%)}
+.hero2 .r{right:0;width:56%;clip-path:polygon(12vw 0,100% 0,100% 100%,0 100%)}
+.hero2 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero2 .grade{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 80% 0%,rgba(255,236,170,.75),rgba(255,200,110,.22) 40%,transparent 70%),linear-gradient(rgba(255,150,70,.18),rgba(255,150,70,.18));mix-blend-mode:soft-light}
+.hero2 .rays{position:absolute;inset:-20%;background:repeating-linear-gradient(118deg,rgba(255,235,180,0) 0 90px,rgba(255,235,180,.16) 90px 140px,rgba(255,235,180,0) 140px 240px);
+  -webkit-mask:radial-gradient(ellipse 60% 70% at 75% 10%,#000,transparent 75%);mask:radial-gradient(ellipse 60% 70% at 75% 10%,#000,transparent 75%);mix-blend-mode:screen;will-change:transform,opacity}
+.hero2 .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,10,20,.5),rgba(20,10,20,.12) 40%,rgba(20,10,20,.12) 60%,rgba(20,8,4,.55)),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(10,4,10,.4))}
+.hero2 .cast{position:absolute;bottom:2%;display:flex;align-items:flex-end}
+.hero2 .l .cast{left:2vw}.hero2 .r .cast{right:2vw}
+.hero2 .ch{position:relative;margin-left:-3.2vw;transform-origin:50% 100%;will-change:transform}.hero2 .ch:first-child{margin-left:0}
+.hero2 .ch img{display:block;height:calc(var(--h) * var(--u));width:auto;max-width:none;filter:drop-shadow(-2px -2px 0 rgba(255,220,150,.4)) drop-shadow(0 8px 6px rgba(20,8,2,.45))}
+.hero2 .lab{position:absolute;top:38%;z-index:3;font:600 clamp(15px,2vw,26px) Fredoka,system-ui,sans-serif;padding:.4em 1em;border-radius:999px;border:3px solid var(--brown);box-shadow:0 4px 0 var(--brown);color:#2b1a10}
+.hero2 .l .lab{left:3vw}.hero2 .r .lab{left:15vw}
+.hero2 .pan:hover .lab{translate:0 -2px}
+.hero2 .pan:focus-visible .lab{outline:4px solid #fff;outline-offset:3px}
+.hero2 .seam{position:absolute;top:0;bottom:0;left:44%;width:12vw;z-index:1;pointer-events:none;background:linear-gradient(to bottom right,transparent calc(50% - 4px),var(--brown) calc(50% - 4px),var(--brown) calc(50% + 4px),transparent calc(50% + 4px))}
+.hero2-copy{position:absolute;left:0;right:0;top:clamp(16px,4vh,48px);z-index:5;text-align:center;pointer-events:none;padding:0 16px}
+.hero2-copy .logo{font-size:clamp(44px,8vw,116px)}
+.hero2-copy .cta{justify-content:center;pointer-events:auto;margin-top:clamp(12px,2.4vh,24px)}
+.hero2 .motes{position:absolute;inset:0;z-index:4;pointer-events:none}
+.hero2 .motes i{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe7a6 45%,rgba(255,220,140,0) 72%);box-shadow:0 0 6px 2px rgba(255,225,150,.35);will-change:transform,opacity}
+@media (max-width:700px){
+  .hero2{height:clamp(560px,88vh,760px);--u:min(.7vh,1.7vw)}
+  .hero2 .l .ch:nth-child(n+3),.hero2 .r .ch:nth-child(-n+2),.hero2 .r .ch:nth-child(4){display:none}
+  .hero2 .r .ch:nth-child(3){margin-left:0}
+  .hero2 .lab{top:46%}
+  .hero2 .r .lab{left:auto;right:3vw}
+  .hero2-copy .btn{font-size:18px;padding:8px 16px;min-height:46px}
+}
