@@ -24,14 +24,14 @@ body{margin:0;width:1200px;height:630px;overflow:hidden}
 .cast div::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:rgba(25,10,2,.55);filter:blur(6px);z-index:-1}
 .cast img{display:block;filter:drop-shadow(-2px -2px 0 rgba(255,220,150,.4)) drop-shadow(0 0 10px rgba(255,190,100,.22)) brightness(1.05)}
 .lab{position:absolute;top:150px;z-index:3;font:600 26px Fredoka,sans-serif;padding:7px 18px;border-radius:999px;border:3px solid #4a2a18;box-shadow:0 4px 0 #4a2a18;color:#2b1a10}
-.l .lab{left:34px}.r .lab{right:34px}
+.l .lab{left:34px}.r .lab{left:150px}
 h1{position:absolute;left:0;right:0;top:26px;margin:0;text-align:center;z-index:5;font:700 96px/1 Fredoka,sans-serif;color:#fff4cf;-webkit-text-stroke:14px #4a2a18;paint-order:stroke fill;text-shadow:0 8px 0 rgba(30,15,5,.45)}
 .seam{position:absolute;top:0;bottom:0;left:540px;width:120px;z-index:1;background:linear-gradient(to bottom right,transparent calc(50% - 4px),#4a2a18 calc(50% - 4px),#4a2a18 calc(50% + 4px),transparent calc(50% + 4px))}
 .motes{position:absolute;inset:0;z-index:4}
 .motes i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe7a6 45%,rgba(255,220,140,0) 72%);box-shadow:0 0 6px 2px rgba(255,225,150,.35)}
 </style></head><body><div class="c">
 ${panel('l','test/morning-on-the-farm.jpg','50% 55%','Homegrown Diner','#ffb627',[['remake/bea.png',235],['remake/cal.png',268],['remake/june.png',250],['remake/mayor.png',240]])}
-${panel('r','slop/town-square.jpg','50% 55%','Slop to Farm','#ff5fa2',[['slop/clover.png',265],['slop/playera.png',285],['slop/nana.png',255],['slop/cop.png',270]])}
+${panel('r','slop/town-square-clean.jpg','100% 55%','Slop to Farm','#ff5fa2',[['slop/clover.png',245],['slop/bella.png',330],['slop/sal.png',335],['slop/nana.png',240]])}
 <div class="seam"></div><h1>Haybale Games</h1><div class="motes">${motes(34,11,0,1200)}</div>
 </div></body></html>`;
 fs.writeFileSync('/tmp/card/split.html',html);
