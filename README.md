@@ -37,3 +37,9 @@ Then commit and push; GitHub Pages republishes in a minute or two.
    - four `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - one `CNAME` record for `www` pointing to `ichaznards.github.io`
 5. When GitHub shows the domain as verified, tick **Enforce HTTPS** (can take up to a day to appear).
+
+## Link preview card
+
+`images/share.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
+(Node + Playwright): each game's own screenshot and characters in its half. Run `node tools/share-card.js`, then copy
+`/tmp/card/share-split.jpg` over `images/share.jpg`.
