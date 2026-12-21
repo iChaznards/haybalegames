@@ -118,7 +118,7 @@ window.SITE = {
       platforms: ["Windows", "Haybale Games launcher", "Access code"],
       play: { label: "Get the launcher", href: "#launcher" },
       about: [
-        { head: "A whole story", line: "Thirty-three quests take the diner from dusty to the best table in town." },
+        { head: "A whole story", line: "Quest driven storyline that takes the diner from dusty and forgotten to the best table in town." },
         { head: "Up to four friends", line: "Farm, cook and serve together in co-op." },
         { head: "A town that lives", line: "Townsfolk with routines, fairs, seasons and snow." }
       ],
