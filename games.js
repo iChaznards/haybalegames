@@ -21,7 +21,7 @@ window.SITE = {
   updated: "December 2026",
 
   launcher: {
-    version: "1.1.2",
+    version: "1.2.0",
     // The launcher lives on homegrowndiner.com so it keeps updating itself from there.
     setup: "https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe",
     size: "about 240 KB"
@@ -74,7 +74,8 @@ window.SITE = {
       tagline: "A chaotic farm-city where everyone is your neighbor.",
       accent: "#ff5fa2",
       folder: "slop",
-      hero: "plaza-hero.jpg",
+      castFolder: "slop",
+      hero: "town-square.jpg",
       status: "Free to play now",
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
       play: { label: "Play in your browser", href: "https://farm.homegrowndiner.com/" },
@@ -88,13 +89,18 @@ window.SITE = {
         "On a phone or tablet it works the same, in Safari or Chrome.",
         "Type a first and last name, and you're in Slop Town."
       ],
+      cast: [
+        { file: "playera.png", name: "You" }, { file: "clover.png", name: "Clover" }, { file: "nana.png", name: "Nana" },
+        { file: "pip.png", name: "Pip" }, { file: "cop.png", name: "The cop" }, { file: "bandit.png", name: "A Bandit" },
+        { file: "skin_chef.png", name: "Chef look" }, { file: "skin_cow.png", name: "Cow look" }
+      ],
       news: [
         { date: "2026-12-15", tag: "Patch notes", title: "Towns and police arrive",
           body: "Build a house, plant crops, and try not to get arrested." }
       ],
       pictures: [
-        { file: "plaza.jpg",   caption: "Slop Town square" },
-        { file: "farm.jpg",    caption: "The Open Farms" },
+        { file: "town-square.jpg", caption: "Slop Town square" },
+        { file: "open-farms.jpg",  caption: "The Open Farms" },
         { file: "race.jpg",    caption: "Gravy Gulch Run" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
         { file: "arcade.jpg",  caption: "Pixel Barn Arcade" }
@@ -102,10 +108,11 @@ window.SITE = {
     },
     {
       id: "homegrown-diner-test",
-      name: "Test Build",
+      name: "Homegrown Diner Remake",
       tagline: "The rebuilt Homegrown Diner, for testers.",
       accent: "#5cb944",
       folder: "test",
+      castFolder: "remake",
       hero: "morning-on-the-farm.jpg",
       status: "Testers only",
       platforms: ["Windows", "Haybale Games launcher", "Access code"],
@@ -117,16 +124,27 @@ window.SITE = {
       ],
       how: [
         "Download the Haybale Games launcher for Windows.",
-        "Pick Test Build on the left and type your tester code.",
+        "Pick Homegrown Diner Remake on the left and type your tester code.",
         "Press Install, then Play. Updates download by themselves."
       ],
-      news: [],
+      cast: [
+        { file: "farmer.png", name: "You" }, { file: "dog.png", name: "Your dog" }, { file: "bea.png", name: "Bea" },
+        { file: "cal.png", name: "Cal" }, { file: "june.png", name: "June" }, { file: "maya.png", name: "Maya" },
+        { file: "sam.png", name: "Sam" }, { file: "mayor.png", name: "The mayor" }, { file: "officer.png", name: "The officer" },
+        { file: "kid_kite.png", name: "Kite kid" }
+      ],
+      news: [
+        { date: "2026-12-21", tag: "Launcher", title: "Now in the launcher",
+          body: "Testers find it in launcher 1.2.0 as Homegrown Diner Remake. Type your access code next to it." }
+      ],
       pictures: [
         { file: "morning-on-the-farm.jpg",     caption: "Morning on the farm" },
         { file: "golden-hour-harvest.jpg",     caption: "Golden hour harvest" },
         { file: "animals-by-the-barn.jpg",     caption: "Animals by the barn" },
         { file: "full-house-at-the-diner.jpg", caption: "Full house at the diner" },
         { file: "cooking-pancakes.jpg",        caption: "Cooking pancakes" },
+        { file: "diner.jpg",                   caption: "Out front of the diner" },
+        { file: "town-bus.jpg",                caption: "The town bus" },
         { file: "town-square.jpg",             caption: "Town square" },
         { file: "harvest-party.jpg",           caption: "Harvest party" },
         { file: "winter-farm.jpg",             caption: "Winter on the farm" }

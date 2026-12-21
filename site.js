@@ -29,6 +29,9 @@
         '<p class="cta">' + link(g.play, "btn") + link(g.more, "btn ghost") + "</p></div></section>" +
       '<section class="band acc"><div class="wrap trio">' + (g.about || []).map(a =>
         '<div class="pillar"><h2>' + esc(a.head) + "</h2><p>" + esc(a.line) + "</p></div>").join("") + "</div></section>" +
+      ((g.cast || []).length ? '<section class="band cast-band"><div class="wrap"><h2 class="head">Meet the folks</h2><ul class="cast">' +
+        g.cast.map(c => '<li><img src="images/cast/' + esc(g.castFolder) + "/" + esc(c.file) + '" alt="" loading="lazy"><span>' + esc(c.name) + "</span></li>").join("") +
+        "</ul></div></section>" : "") +
       (pics.length ? '<section class="band"><div class="wrap"><h2 class="head">Pictures</h2>' +
         '<figure class="viewer"><div class="stage" tabindex="0" aria-label="' + esc(g.name) + ' pictures, use the arrow keys">' +
         '<img class="gmain" src="' + img(g, pics[0].file) + '" alt="' + esc(pics[0].caption) + '">' +
