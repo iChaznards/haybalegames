@@ -1,0 +1,113 @@
+{
+  const S = window.SITE || {};
+  const games = (S.games || []).filter(g => g && g.id && g.name);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+  const ext = h => /^https?:/.test(h || "");
+  const link = (a, cls) => a ? '<a class="' + cls + '" href="' + esc(a.href) + '"' + (ext(a.href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(a.label) + "</a>" : "";
+  const img = (g, f) => "images/" + esc(g.folder) + "/" + esc(f);
+  const fmtDate = d => { const t = new Date(d + "T12:00:00"); return isNaN(t) ? esc(d) : t.toLocaleDateString(undefined, {day: "numeric", month: "long", year: "numeric"}); };
+
+  // ---------- home cards ----------
+  $("cards").innerHTML = games.map(g =>
+    '<a class="card" href="#' + esc(g.id) + '" style="--ac:' + esc(g.accent) + '">' +
+      '<img src="' + img(g, g.hero) + '" alt="" loading="lazy">' +
+      '<span class="card-body"><b>' + esc(g.name) + "</b><span>" + esc(g.tagline) + '</span><em>' + esc(g.status) + "</em></span></a>"
+  ).join("") + (S.soon || []).map(s =>
+    '<div class="card soon" style="--ac:' + esc(s.accent) + '"><span class="card-art" aria-hidden="true"><svg viewBox="0 0 220 170"><use href="#bale"/></svg></span>' +
+      '<span class="card-body"><b>' + esc(s.name) + "</b><span>" + esc(s.tagline) + "</span><em>Coming soon</em></span></div>"
+  ).join("");
+
+  // ---------- game panels ----------
+  $("gamepanels").innerHTML = games.map(g => {
+    const pics = (g.pictures || []).filter(p => p && p.file);
+    const news = (g.news || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    return '<div class="panel game" id="' + esc(g.id) + '" data-panel="' + esc(g.id) + '" style="--ac:' + esc(g.accent) + '" hidden>' +
+      '<section class="ghero"><img class="ghero-img" src="' + img(g, g.hero) + '" alt="">' +
+        '<div class="ghero-copy"><h1 class="logo">' + esc(g.name) + '</h1><p class="tag">' + esc(g.tagline) + "</p>" +
+        '<span class="badge">' + esc(g.status) + "</span>" +
+        '<p class="cta">' + link(g.play, "btn") + link(g.more, "btn ghost") + "</p></div></section>" +
+      '<section class="band acc"><div class="wrap trio">' + (g.about || []).map(a =>
+        '<div class="pillar"><h2>' + esc(a.head) + "</h2><p>" + esc(a.line) + "</p></div>").join("") + "</div></section>" +
+      (pics.length ? '<section class="band"><div class="wrap"><h2 class="head">Pictures</h2>' +
+        '<figure class="viewer"><div class="stage" tabindex="0" aria-label="' + esc(g.name) + ' pictures, use the arrow keys">' +
+        '<img class="gmain" src="' + img(g, pics[0].file) + '" alt="' + esc(pics[0].caption) + '">' +
+        '<button type="button" class="nav prev" aria-label="Previous picture">&#8249;</button>' +
+        '<button type="button" class="nav next" aria-label="Next picture">&#8250;</button></div>' +
+        '<figcaption><span class="gcap">' + esc(pics[0].caption) + '</span><span class="gcount">1 of ' + pics.length + "</span></figcaption></figure>" +
+        '<div class="strip">' + pics.map((p, i) =>
+          '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + esc(p.caption) + '"><img src="' + img(g, p.file) + '" alt="" loading="lazy"></button>').join("") +
+        "</div></div></section>" : "") +
+      '<section class="band hay"><div class="wrap two"><div><h2 class="head">How to play</h2><ol class="how">' +
+        (g.how || []).map(h => "<li>" + esc(h) + "</li>").join("") + '</ol><p class="plats">' +
+        (g.platforms || []).map(p => "<span>" + esc(p) + "</span>").join("") + "</p>" + link(g.play, "btn") + "</div>" +
+        "<div><h2 class=\"head\">What's new</h2>" + (news.length ? '<ul class="news">' + news.map(n =>
+          "<li><em>" + esc(n.tag) + " · " + fmtDate(n.date) + "</em><b>" + esc(n.title) + "</b><span>" + esc(n.body) + "</span></li>").join("") + "</ul>"
+          : '<p class="quiet">News for testers shows up in the launcher, next to the Play button.</p>') +
+      "</div></div></section></div>";
+  }).join("");
+
+  // ---------- launcher tab ----------
+  const L = S.launcher || {};
+  if (L.setup) $("dl").href = L.setup;
+  if (L.size) $("dlsize").textContent = L.size;
+  if (L.version) $("dlver").textContent = L.version;
+  $("inlist").innerHTML = games.map(g =>
+    '<li style="--ac:' + esc(g.accent) + '"><a href="#' + esc(g.id) + '"><b>' + esc(g.name) + "</b><span>" + esc(g.status) + "</span></a></li>").join("");
+  $("upd").textContent = S.updated || "";
+
+  // ---------- galleries ----------
+  document.querySelectorAll(".game").forEach(panel => {
+    const g = games.find(x => x.id === panel.dataset.panel);
+    const pics = (g.pictures || []).filter(p => p && p.file);
+    const stage = panel.querySelector(".stage");
+    if (!stage) return;
+    const main = panel.querySelector(".gmain"), cap = panel.querySelector(".gcap"), count = panel.querySelector(".gcount"), strip = panel.querySelector(".strip");
+    let cur = 0;
+    const show = i => {
+      cur = (i + pics.length) % pics.length;
+      main.src = img(g, pics[cur].file);
+      main.alt = pics[cur].caption || "";
+      cap.textContent = pics[cur].caption || "";
+      count.textContent = (cur + 1) + " of " + pics.length;
+      [...strip.children].forEach((b, j) => b.setAttribute("aria-current", j === cur));
+      strip.children[cur]?.scrollIntoView({block: "nearest", inline: "nearest"});
+    };
+    strip.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+    panel.querySelector(".prev").addEventListener("click", () => show(cur - 1));
+    panel.querySelector(".next").addEventListener("click", () => show(cur + 1));
+    stage.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { show(cur - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { show(cur + 1); e.preventDefault(); }
+    });
+    let sx = null;
+    main.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive: true});
+    main.addEventListener("touchend", e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+  });
+
+  // ---------- tabs (the address bar remembers which one is open) ----------
+  const panels = [...document.querySelectorAll(".panel")];
+  const tabs = [...document.querySelectorAll("#tabs a")];
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let target = panels.find(p => p.id === h);
+    let anchor = null;
+    if (!target) {
+      anchor = h && document.getElementById(h);
+      target = (anchor && anchor.closest(".panel")) || panels[0];
+    }
+    panels.forEach(p => { p.hidden = p !== target; });
+    tabs.forEach(a => { if (a.dataset.tab === target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const g = games.find(x => x.id === target.id);
+    document.title = g ? g.name + " · Haybale Games" : target.id === "launcher" ? "Launcher · Haybale Games" : "Haybale Games";
+    if (anchor && anchor !== target) anchor.scrollIntoView();
+    else window.scrollTo(0, 0);
+    document.querySelector("#tabs [aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
+  };
+  addEventListener("hashchange", route);
+  route();
+}

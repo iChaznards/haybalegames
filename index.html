@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haybale Games</title>
+<meta name="claude:search" content="The website of Haybale Games, a small studio making cozy and goofy farm games. A sunny drawn farm field full of round hay bales opens the page, with a tab for each game (Homegrown Diner, Slop to Farm and the Test Build) showing screenshots, how to play and news, plus a tab to download the Windows game launcher. Hay gold, barn red and sky blue, like a game studio's store page.">
+<meta name="description" content="Haybale Games makes cozy, goofy farm games: Homegrown Diner, Slop to Farm and more. Get the free launcher for Windows.">
+<meta property="og:title" content="Haybale Games">
+<meta property="og:description" content="Cozy, goofy farm games. Homegrown Diner, Slop to Farm and more.">
+<meta property="og:image" content="https://haybalegames.com/images/diner/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#home"><img src="favicon.png" alt="" width="34" height="34">Haybale Games</a>
+  <nav class="scroll" id="tabs" aria-label="Games">
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#homegrown-diner" data-tab="homegrown-diner">Homegrown Diner</a>
+    <a href="#slop-to-farm" data-tab="slop-to-farm">Slop to Farm</a>
+    <a href="#homegrown-diner-test" data-tab="homegrown-diner-test">Test Build</a>
+    <a href="#launcher" data-tab="launcher" class="get">Launcher</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= HOME ======================= -->
+<div class="panel" id="home" data-panel="home">
+  <section class="field-hero">
+    <svg class="scene" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+        <linearGradient id="hayside" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9a521"/><stop offset="1" stop-color="#b9770f"/></linearGradient>
+        <radialGradient id="sunglow"><stop offset="0" stop-color="#fff6c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+        <symbol id="bale" viewBox="0 0 220 170">
+          <ellipse cx="118" cy="160" rx="104" ry="11" fill="#000" opacity=".18"/>
+          <path d="M60 18 H160 A62 72 0 0 1 160 158 H60 Z" fill="url(#hayside)"/>
+          <path d="M70 32 H150 M66 60 H158 M64 90 H160 M66 120 H158 M72 146 H150" stroke="#a96a0c" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <path d="M96 18 V158 M130 18 V158" stroke="#c94a35" stroke-width="7"/>
+          <ellipse cx="60" cy="88" rx="58" ry="70" fill="#f7c948"/>
+          <ellipse cx="60" cy="88" rx="58" ry="70" fill="none" stroke="#c98a16" stroke-width="5"/>
+          <ellipse cx="60" cy="88" rx="44" ry="54" fill="none" stroke="#d99a1f" stroke-width="5"/><ellipse cx="60" cy="88" rx="29" ry="36" fill="none" stroke="#d99a1f" stroke-width="5"/><ellipse cx="60" cy="88" rx="14" ry="18" fill="#e5a92a"/>
+          <path d="M18 60 a58 70 0 0 1 30 -40" fill="none" stroke="#fff3b0" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        </symbol>
+      </defs>
+      <rect width="1600" height="760" fill="url(#sky)"/>
+      <circle cx="1270" cy="170" r="190" fill="url(#sunglow)"/>
+      <circle class="sun" cx="1270" cy="170" r="74"/>
+      <g class="cloud"><ellipse cx="330" cy="140" rx="90" ry="34"/><ellipse cx="390" cy="118" rx="60" ry="40"/><ellipse cx="280" cy="128" rx="50" ry="30"/></g>
+      <g class="cloud"><ellipse cx="900" cy="96" rx="70" ry="26"/><ellipse cx="944" cy="80" rx="46" ry="30"/></g>
+      <path class="hill3" d="M0 420 Q200 330 420 390 T860 360 T1300 380 T1600 340 V760 H0 Z"/>
+      <g transform="translate(1040 300)">
+        <rect x="0" y="40" width="120" height="80" class="barn"/>
+        <path d="M-10 44 L60 -6 L130 44 Z" class="roof"/>
+        <rect x="40" y="70" width="40" height="50" fill="#fff"/>
+        <path d="M40 70 L80 120 M80 70 L40 120" stroke="#c94a35" stroke-width="5"/>
+        <rect x="138" y="-20" width="34" height="140" rx="17" class="silo"/>
+      </g>
+      <path class="hill2" d="M0 520 Q300 420 640 480 T1240 450 T1600 470 V760 H0 Z"/>
+      <use href="#bale" x="230" y="430" width="120" height="93"/>
+      <use href="#bale" x="560" y="420" width="110" height="85"/>
+      <use href="#bale" x="1380" y="420" width="120" height="93"/>
+      <path class="hill1" d="M0 600 Q400 540 820 580 T1600 560 V760 H0 Z"/>
+      <path d="M0 640 Q400 590 820 625 T1600 610" fill="none" class="row"/>
+      <path d="M0 690 Q400 650 820 680 T1600 670" fill="none" class="row"/>
+      <use href="#bale" x="70" y="500" width="250" height="193"/>
+      <use href="#bale" x="1180" y="520" width="230" height="178"/>
+      <use href="#bale" x="1360" y="560" width="280" height="216"/>
+    </svg>
+    <div class="hero-copy">
+      <h1 class="logo">Haybale Games</h1>
+      <p class="tag">Cozy farm games, a little goofy, best with friends.</p>
+      <p class="cta"><a class="btn" href="#launcher">Get the launcher</a><a class="btn ghost" href="#games">See the games</a></p>
+    </div>
+  </section>
+
+  <section class="band hay" id="games">
+    <div class="wrap">
+      <h2 class="head">Our games</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band barn-band">
+    <div class="wrap launch">
+      <div>
+        <h2 class="head">One launcher for every game</h2>
+        <p class="lead">Install it once. It downloads our games, keeps them up to date and starts them with one big Play button.</p>
+        <a class="btn" href="#launcher">Download for Windows</a>
+      </div>
+      <img class="shot" src="images/launcher.png" width="1100" height="660" loading="lazy" alt="The Haybale Games launcher: a list of games on the left, game art, What's new, and a big Play button">
+    </div>
+  </section>
+</div>
+
+<!-- ======================= GAME TABS (filled from games.js) ======================= -->
+<div id="gamepanels"></div>
+
+<!-- ======================= LAUNCHER ======================= -->
+<div class="panel" id="launcher" data-panel="launcher" hidden>
+  <section class="band barn-band first">
+    <div class="wrap launch">
+      <div>
+        <h1 class="head big">Haybale Games launcher</h1>
+        <p class="lead">One small app for all our games. It downloads them, keeps them up to date and starts them with one big Play button.</p>
+        <a class="btn dl" id="dl" href="https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe" download>Download for Windows</a>
+        <p class="fine">Windows 10 or 11. Free, <span id="dlsize">about 240 KB</span>, version <span id="dlver">1.1.2</span>.
+          The setup installs it for your account (no admin needed), with a Start menu shortcut and an uninstaller.
+          Windows may say it protected your PC because the launcher is new: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      </div>
+      <img class="shot" src="images/launcher.png" width="1100" height="660" alt="The Haybale Games launcher: a list of games on the left, game art, What's new, and a big Play button">
+    </div>
+  </section>
+
+  <section class="band hay">
+    <div class="wrap">
+      <h2 class="head">What it does</h2>
+      <ol class="steps">
+        <li><b>Pick a game</b><span>Every game is listed on the left. New ones show up by themselves.</span></li>
+        <li><b>Install</b><span>One button downloads the game. Updates fetch only the parts that changed.</span></li>
+        <li><b>Play</b><span>The launcher tucks into the tray while you play and comes back when you close the game.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="head">Games in the launcher</h2>
+      <ul class="inlist" id="inlist"></ul>
+      <p class="fine soft">The launcher updates itself when it starts, so you only download it once. Testers type their access code next to the game it's for.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<div class="gingham" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="mark"><img src="favicon.png" alt="" width="28" height="28">Haybale Games</span>
+    <span>Updated <span id="upd">December 2026</span>. Games in progress, so things will change.</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<script src="games.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

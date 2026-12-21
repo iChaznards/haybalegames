@@ -1,0 +1,39 @@
+# Haybale Games website
+
+The studio site for haybalegames.com: a plain static site (no build step). Open `index.html` in a browser to see it.
+It has a tab for each game in the Haybale Games launcher plus a Launcher tab with the Windows download.
+
+## Updating it
+
+Everything you change lives in **games.js**:
+
+- **New picture:** put the file in `images/<game folder>/` (JPG, about 1600 px wide) and add a line to that game's `pictures`.
+- **New game:** copy a whole game block, change the words and its `folder`. Use the same `id` as in the launcher's
+  `catalog.json` (hayride-launcher `phone/catalog.json`, served at apps.homegrowndiner.com). A tab appears by itself, but
+  also add a link for it in the `<nav>` of `index.html` and `privacy.html`.
+- **News:** add a line to that game's `news` (newest shows first).
+- **Coming soon:** add it to `soon` for a card on the home tab.
+- **New launcher version:** change `launcher.version`. The download itself stays on homegrowndiner.com
+  (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
+
+Then commit and push; GitHub Pages republishes in a minute or two.
+
+## Files
+
+- `index.html` page layout, home tab, launcher tab and the drawn hay-field picture
+- `style.css` colours, fonts, layout
+- `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#slop-to-farm` etc. in the address)
+- `games.js` the list you edit
+- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher.png` the launcher
+- `privacy.html` privacy page
+- `CNAME` tells GitHub Pages the site's address (haybalegames.com)
+
+## Going live on GitHub Pages
+
+1. Buy `haybalegames.com` at any registrar (Cloudflare Registrar sells at cost).
+2. Make this repository **public** (Pages on a free account needs a public repo).
+3. Repo Settings > Pages: deploy from branch `main`, folder `/ (root)`. Custom domain: `haybalegames.com`.
+4. At the registrar's DNS page add:
+   - four `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - one `CNAME` record for `www` pointing to `ichaznards.github.io`
+5. When GitHub shows the domain as verified, tick **Enforce HTTPS** (can take up to a day to appear).

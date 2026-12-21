@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haybale Games privacy</title>
+<meta name="claude:search" content="The privacy page for the Haybale Games website and its Windows game launcher. Plain text under short headings: what the launcher sends and keeps, what the website logs, fonts, and children. Same barn red and hay gold look as the rest of the site.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="index.html#home"><img src="favicon.png" alt="" width="34" height="34">Haybale Games</a>
+  <nav class="scroll" aria-label="Games">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#homegrown-diner">Homegrown Diner</a>
+    <a href="index.html#slop-to-farm">Slop to Farm</a>
+    <a href="index.html#homegrown-diner-test">Test Build</a>
+    <a href="index.html#launcher" class="get">Launcher</a>
+  </nav>
+</header>
+<main class="band legal">
+  <div class="wrap">
+    <h1 class="head">Privacy</h1>
+    <p class="fine soft">Last updated 21 December 2026</p>
+    <p>This page covers the haybalegames.com website and the Haybale Games launcher for Windows. The short version:
+      we don't ask who you are, we don't use ads or trackers, and we don't sell anything about you.</p>
+
+    <h2>The website</h2>
+    <ul>
+      <li>The site has no sign-up, forms, cookies, ads or analytics.</li>
+      <li>It's hosted on GitHub Pages. Like any web host, GitHub sees your IP address and basic request details (such as your
+        browser type) when you visit, and may keep them briefly in its logs for security. See
+        <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+      <li>Fonts load from Google Fonts, so your browser asks Google's servers for them
+        (<a href="https://policies.google.com/privacy">Google's privacy policy</a>).</li>
+      <li>The launcher download and the games are served from homegrowndiner.com and its game servers, which run on Cloudflare
+        (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>).</li>
+    </ul>
+
+    <h2>The launcher</h2>
+    <ul>
+      <li><b>What it sends.</b> To show the game list and keep things up to date, the launcher downloads files from
+        homegrowndiner.com and apps.homegrowndiner.com: the game list, the launcher's version file, and game files.
+        If you enter a tester access code, it's sent with game downloads so the server can check it. Nothing else is sent:
+        no name, email, account, hardware details, play time or crash reports.</li>
+      <li><b>What it keeps on your PC.</b> Your settings, any access codes you typed, a copy of the game list and the games you
+        install are stored in your own Windows user folder (<code>%LOCALAPPDATA%\HaybaleGames</code>, and
+        <code>%LOCALAPPDATA%\HomegrownDiner</code> for older installs). Delete those folders to remove everything.</li>
+      <li><b>Web games.</b> Games that play in the browser, such as Slop to Farm, open in your normal web browser, and the
+        launcher sends nothing to them.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>We don't knowingly collect personal information from anyone, including children under 13.</p>
+
+    <h2>Changes</h2>
+    <p>If this changes, for example when a game adds accounts, we'll update this page and its date first.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="mark"><img src="favicon.png" alt="" width="28" height="28">Haybale Games</span>
+    <a href="index.html#home">Back to the site</a>
+  </div>
+</footer>
+</body>
+</html>
