@@ -31,7 +31,7 @@ h1{position:absolute;left:0;right:0;top:26px;margin:0;text-align:center;z-index:
 .motes i{position:absolute;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe7a6 45%,rgba(255,220,140,0) 72%);box-shadow:0 0 6px 2px rgba(255,225,150,.35)}
 </style></head><body><div class="c">
 ${panel('l','test/morning-on-the-farm.jpg','50% 55%','Homegrown Diner','#ffb627',[['remake/bea.png',235],['remake/cal.png',268],['remake/june.png',250],['remake/mayor.png',240]])}
-${panel('r','slop/town-square-clean.jpg','100% 55%','Slop to Farm','#ff5fa2',[['slop/clover.png',245],['slop/bella.png',330],['slop/sal.png',335],['slop/nana.png',240]])}
+${panel('r','slop/town-square-clean.jpg','78% 50%','Slop to Farm','#ff5fa2',[['slop/clover.png',245],['slop/bella.png',330],['slop/sal.png',335],['slop/bandit.png',250]])}
 <div class="seam"></div><h1>Haybale Games</h1><div class="motes">${motes(34,11,0,1200)}</div>
 </div></body></html>`;
 fs.writeFileSync('/tmp/card/split.html',html);
