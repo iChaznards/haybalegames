@@ -43,3 +43,10 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 `images/share-v3.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
 (Node + Playwright): each game's own screenshot and characters in its half. Run `node tools/share-card.js`, then copy
 `/tmp/card/share-split.jpg` over `images/share-vN.jpg` (bump N on every change so Discord refetches).
+
+## Home banner scenes
+
+Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
+`.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). Homegrown Diner
+clips are cut from the remake trailer; Slop to Farm clips are recorded in the game with
+`godot/tests/banner_clip.tscn` (`--event=<event id>`, `--weather=snow|rain|storm`, `--ph=<day phase>`).

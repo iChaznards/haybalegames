@@ -121,10 +121,40 @@
     const motes = [...Array(32)].map(() => ({x: rnd(), y: rnd(), z: 1.5 + rnd() * 3.5, sp: .012 + rnd() * .03, sw: 8 + rnd() * 22, ph: rnd() * 6.28, tw: .6 + rnd() * 1.4}));
     const box = $("motes");
     box.innerHTML = motes.map(m => '<i style="width:' + m.z.toFixed(1) + 'px;height:' + m.z.toFixed(1) + 'px"></i>').join("");
+    // each half plays its game's scenes in turn (at least MIN ms each), crossfading between two videos
+    const MIN = 5000;
+    const reels = [...hero.querySelectorAll("[data-reel]")].map(pan => {
+      const names = pan.dataset.reel.split(" ");
+      const a = pan.querySelector("video.bg");
+      const b = a.cloneNode(false);
+      ["autoplay", "poster", "src"].forEach(k => b.removeAttribute(k));
+      b.style.opacity = 0;
+      a.after(b);
+      const r = {i: 0, cur: a, next: b, started: performance.now(), busy: false};
+      [a, b].forEach(v => { v.loop = false; v.removeAttribute("loop"); });
+      const prep = () => { r.next.autoplay = false; r.next.src = "video/" + names[(r.i + 1) % names.length] + ".mp4"; r.next.load(); };
+      const advance = () => {
+        if (r.busy) return;
+        r.busy = true;
+        const n = r.next;
+        n.currentTime = 0;
+        n.play().then(() => {
+          n.style.opacity = 1; r.cur.style.opacity = 0;
+          r.next = r.cur; r.cur = n; r.i++; r.started = performance.now(); r.busy = false;
+          setTimeout(prep, 900);
+        }).catch(() => { r.busy = false; r.cur.currentTime = 0; r.cur.play().catch(() => {}); });
+      };
+      [a, b].forEach(v => v.addEventListener("ended", () => {
+        if (v !== r.cur) return;
+        if (performance.now() - r.started < MIN) { v.currentTime = 0; v.play().catch(() => {}); } else advance();
+      }));
+      if (names.length > 1) prep();
+      return r;
+    });
     const dots = [...box.children], bgs = [...hero.querySelectorAll(".bg")], rays = [...hero.querySelectorAll(".rays")], chs = [...hero.querySelectorAll(".ch")];
     const frame = t => {
       const W = hero.clientWidth, H = hero.clientHeight;
-      bgs.forEach((b, i) => { const e = .5 - .5 * Math.cos(((t / 14 + i * .5) % 1) * 2 * Math.PI); b.style.transform = "scale(" + (1.04 + .05 * e) + ") translate(" + ((i ? -1 : 1) * e * 1.2) + "%," + (-e * .8) + "%)"; });
+      bgs.forEach(b => { const i = b.closest(".r") ? 1 : 0, e = .5 - .5 * Math.cos(((t / 14 + i * .5) % 1) * 2 * Math.PI); b.style.transform = "scale(" + (1.04 + .05 * e) + ") translate(" + ((i ? -1 : 1) * e * 1.2) + "%," + (-e * .8) + "%)"; });
       rays.forEach((r, i) => { r.style.transform = "translateX(" + Math.sin(t * .25 + i) * 30 + "px)"; r.style.opacity = .75 + .25 * Math.sin(t * .6 + i * 2); });
       chs.forEach((c, i) => { const p = t * 2 * Math.PI / (2.6 + (i % 3) * .35) + i * 1.3; c.style.transform = "translateY(" + (Math.sin(p) * -3) + "px) scaleY(" + (1 + .012 * Math.sin(p)) + ") rotate(" + (Math.sin(p * .5) * .6) + "deg)"; });
       dots.forEach((d, i) => { const m = motes[i]; const y = ((m.y - t * m.sp) % 1 + 1) % 1;
@@ -135,11 +165,10 @@
     let raf = 0, visible = true;
     const t0 = performance.now();
     const loop = n => { frame((n - t0) / 1000); raf = requestAnimationFrame(loop); };
-    const vids = [...hero.querySelectorAll("video")];
     const run = () => {
       cancelAnimationFrame(raf);
       const on = !still.matches && visible && !hero.closest("[hidden]");
-      vids.forEach(v => on ? v.play().catch(() => {}) : v.pause());
+      reels.forEach(r => { r.next.pause(); if (on) r.cur.play().catch(() => {}); else r.cur.pause(); });
       if (on) raf = requestAnimationFrame(loop); else frame(0);
     };
     new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(hero);
