@@ -48,5 +48,5 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
 `.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). Homegrown Diner
-clips are cut from the remake trailer; Slop to Farm clips are recorded in the game with
-`godot/tests/banner_clip.tscn` (`--event=<event id>`, `--weather=snow|rain|storm`, `--ph=<day phase>`).
+clips are cut from the remake trailer; Slop to Farm clips are recorded in the game (Godot 4.8, a recording scene in the Slop to Farm project; not committed there yet)
+with options for event, weather and time of day.
