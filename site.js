@@ -122,7 +122,7 @@
     const box = $("motes");
     box.innerHTML = motes.map(m => '<i style="width:' + m.z.toFixed(1) + 'px;height:' + m.z.toFixed(1) + 'px"></i>').join("");
     // each half plays its game's scenes in turn (at least MIN ms each), crossfading between two videos
-    const MIN = 5000;
+    const MIN = 4500;
     const reels = [...hero.querySelectorAll("[data-reel]")].map(pan => {
       const names = pan.dataset.reel.split(" ");
       const a = pan.querySelector("video.bg");
