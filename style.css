@@ -97,6 +97,20 @@ a.card:focus-visible{outline:4px solid var(--red);outline-offset:4px}
 .soft{color:var(--soft)}
 .shot{width:100%;height:auto;border-radius:18px;border:6px solid var(--brown);box-shadow:0 10px 0 rgba(40,20,8,.35)}
 
+/* donations */
+.support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
+.support>div{flex:1 1 420px}
+.support .head{margin-bottom:12px}
+.support .lead{margin:0}
+.support .fine{margin-top:10px}
+.thanks{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px max(5vw,16px);background:var(--hay);color:var(--brown);
+  border-bottom:4px solid var(--brown);font-weight:700;font-size:18px}
+.thanks p{margin:0}
+.thanks b{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:22px}
+.thanks button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:700 28px/1 Fredoka,system-ui,sans-serif;cursor:pointer}
+.thanks button:hover{background:rgba(74,42,24,.15)}
+.thanks button:focus-visible{outline:4px solid var(--red)}
+
 /* launcher steps and list */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);counter-reset:s}
 .steps li{background:var(--card);border:4px solid var(--brown);border-radius:20px;padding:18px 20px 22px;counter-increment:s;box-shadow:0 6px 0 var(--brown)}
