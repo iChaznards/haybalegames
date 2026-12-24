@@ -21,10 +21,10 @@ window.SITE = {
   updated: "December 2026",
 
   launcher: {
-    version: "1.3.0",
+    version: "1.5.0",
     // The launcher lives on homegrowndiner.com so it keeps updating itself from there.
     setup: "https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe",
-    size: "about 240 KB"
+    size: "about 250 KB"
   },
 
   games: [
@@ -127,7 +127,7 @@ window.SITE = {
       how: [
         "Download the Haybale Games launcher for Windows.",
         "Pick Homegrown Diner Remake on the left and type your tester code.",
-        "Press Install, then Play. Press Update when a new build is ready, or turn on auto-update in Options."
+        "Press Install, then Play. Updates download by themselves."
       ],
       cast: [
         { file: "farmer.png", name: "You" }, { file: "dog.png", name: "Your dog" }, { file: "bea.png", name: "Bea" },
