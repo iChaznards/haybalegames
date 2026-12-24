@@ -21,7 +21,7 @@ window.SITE = {
   updated: "December 2026",
 
   launcher: {
-    version: "1.2.0",
+    version: "1.3.0",
     // The launcher lives on homegrowndiner.com so it keeps updating itself from there.
     setup: "https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe",
     size: "about 240 KB"
@@ -75,10 +75,11 @@ window.SITE = {
       accent: "#ff5fa2",
       folder: "slop",
       castFolder: "slop",
-      hero: "town-square.jpg",
+      hero: "town-square-2.jpg",
       status: "Free to play now",
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
       play: { label: "Play in your browser", href: "https://farm.homegrowndiner.com/" },
+      more: { label: "Get the launcher", href: "#launcher" },
       about: [
         { head: "Grow real food", line: "Everyone in Slop Town eats slop. Plant the Open Farms and sell the good stuff at the Big Market." },
         { head: "Guard your cash", line: "Bank it before the Bandits find it, pop the crows and smash the Gem Piñata." },
@@ -87,7 +88,8 @@ window.SITE = {
       how: [
         "Press Play: it opens right in your browser, no download.",
         "On a phone or tablet it works the same, in Safari or Chrome.",
-        "Type a first and last name, and you're in Slop Town."
+        "Or play it in its own window on Windows: get the launcher, pick Slop to Farm and press Install.",
+        "Sign in or play without an account, and you're in Slop Town."
       ],
       cast: [
         { file: "playera.png", name: "You" }, { file: "clover.png", name: "Clover" }, { file: "nana.png", name: "Nana" },
@@ -99,7 +101,7 @@ window.SITE = {
           body: "Build a house, plant crops, and try not to get arrested." }
       ],
       pictures: [
-        { file: "town-square.jpg", caption: "Slop Town square" },
+        { file: "town-square-2.jpg", caption: "Slop Town square" },
         { file: "open-farms.jpg",  caption: "The Open Farms" },
         { file: "race.jpg",    caption: "Gravy Gulch Run" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
@@ -125,7 +127,7 @@ window.SITE = {
       how: [
         "Download the Haybale Games launcher for Windows.",
         "Pick Homegrown Diner Remake on the left and type your tester code.",
-        "Press Install, then Play. Updates download by themselves."
+        "Press Install, then Play. Press Update when a new build is ready, or turn on auto-update in Options."
       ],
       cast: [
         { file: "farmer.png", name: "You" }, { file: "dog.png", name: "Your dog" }, { file: "bea.png", name: "Bea" },

@@ -13,7 +13,7 @@ Everything you change lives in **games.js**:
   also add a link for it in the `<nav>` of `index.html` and `privacy.html`.
 - **News:** add a line to that game's `news` (newest shows first).
 - **Coming soon:** add it to `soon` for a card on the home tab.
-- **New launcher version:** change `launcher.version`. The download itself stays on homegrowndiner.com
+- **New launcher version:** change `launcher.version`, and take a new `images/launcher-3.png` if it looks different. The download itself stays on homegrowndiner.com
   (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
 
 Then commit and push; GitHub Pages republishes in a minute or two.
@@ -24,7 +24,7 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 - `style.css` colours, fonts, layout
 - `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#slop-to-farm` etc. in the address)
 - `games.js` the list you edit
-- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher.png` the launcher
+- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher-2.png` the launcher
 - `privacy.html` privacy page
 - `CNAME` tells GitHub Pages the site's address (haybalegames.com)
 
