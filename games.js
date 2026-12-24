@@ -27,6 +27,9 @@ window.SITE = {
     size: "about 240 KB"
   },
 
+  // Every Donate button on the site opens this PayPal page. A game with "support" also gets one on its own tab.
+  donate: "https://www.paypal.com/donate/?hosted_button_id=T5VD6ZSSHHDJQ",
+
   games: [
     {
       id: "homegrown-diner",
@@ -104,7 +107,8 @@ window.SITE = {
         { file: "race.jpg",    caption: "Gravy Gulch Run" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
         { file: "arcade.jpg",  caption: "Pixel Barn Arcade" }
-      ]
+      ],
+      support: "Slop to Farm is free to play. If you're having fun, you can chip in to help us keep adding to it."
     },
     {
       id: "homegrown-diner-test",

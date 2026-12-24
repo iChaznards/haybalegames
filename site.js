@@ -47,8 +47,21 @@
         "<div><h2 class=\"head\">What's new</h2>" + (news.length ? '<ul class="news">' + news.map(n =>
           "<li><em>" + esc(n.tag) + " · " + fmtDate(n.date) + "</em><b>" + esc(n.title) + "</b><span>" + esc(n.body) + "</span></li>").join("") + "</ul>"
           : '<p class="quiet">News for testers shows up in the launcher, next to the Play button.</p>') +
-      "</div></div></section></div>";
+      "</div></div></section>" +
+      (g.support && S.donate ? '<section class="band"><div class="wrap support"><div><h2 class="head">Support ' + esc(g.name) + '</h2><p class="lead">' + esc(g.support) + "</p>" +
+        '<p class="fine soft">Donating is optional and doesn\'t unlock anything in the game.</p></div>' +
+        '<a class="btn" data-donate href="' + esc(S.donate) + '">Donate with PayPal</a></div></section>' : "") +
+      "</div>";
   }).join("");
+
+  // ---------- donations ----------
+  if (S.donate) document.querySelectorAll("[data-donate]").forEach(a => { a.href = S.donate; });
+  // PayPal sends donors back to /?thanks=1. Say thank you, then tidy the address (PayPal can add payment details to it).
+  if (new URLSearchParams(location.search).has("thanks")) {
+    $("thanks").hidden = false;
+    $("thanksx").addEventListener("click", () => { $("thanks").hidden = true; });
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
 
   // ---------- launcher tab ----------
   const L = S.launcher || {};
