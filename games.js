@@ -107,7 +107,7 @@ window.SITE = {
       pictures: [
         { file: "town-square.jpg", caption: "Hayhem City square" },
         { file: "open-farms.jpg",  caption: "The Open Farms" },
-        { file: "race.jpg",    caption: "Gravy Gulch Run" },
+        { file: "race.jpg",    caption: "Racing out of town" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
         { file: "arcade.jpg",  caption: "Pixel Barn Arcade" }
       ],
