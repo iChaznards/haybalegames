@@ -12,6 +12,8 @@ Everything you change lives in **games.js**:
   `catalog.json` (hayride-launcher `phone/catalog.json`, served at apps.homegrowndiner.com). A tab appears by itself, but
   also add a link for it in the `<nav>` of `index.html` and `privacy.html`.
 - **News:** add a line to that game's `news` (newest shows first).
+- **Donate link:** change `donate` in games.js, and the two `data-donate` links in `index.html` (used if scripts are off).
+  PayPal sends donors back to `haybalegames.com/?thanks=1`, which shows the thank-you message.
 - **Coming soon:** add it to `soon` for a card on the home tab.
 - **New launcher version:** change `launcher.version`, and take a new `images/launcher-3.png` if it looks different. The download itself stays on homegrowndiner.com
   (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
@@ -22,7 +24,7 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 - `index.html` page layout, home tab, launcher tab and the drawn hay-field picture
 - `style.css` colours, fonts, layout
-- `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#slop-to-farm` etc. in the address)
+- `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#hayhem` etc. in the address)
 - `games.js` the list you edit
 - `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher-2.png` the launcher
 - `privacy.html` privacy page
@@ -40,7 +42,7 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 ## Link preview card
 
-`images/share-v3.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
+`images/share-v4.jpg` (1200×630) is what Discord and other apps show for a link. It's made by `tools/share-card.js`
 (Node + Playwright): each game's own screenshot and characters in its half. Run `node tools/share-card.js`, then copy
 `/tmp/card/share-split.jpg` over `images/share-vN.jpg` (bump N on every change so Discord refetches).
 
@@ -48,6 +50,6 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
 `.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). Homegrown Diner
-clips are cut from the remake trailer; Slop to Farm clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
-Slop to Farm project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
+clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
+Hayhem project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
 file name, so nobody keeps seeing the old one from their browser's cache.

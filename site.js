@@ -1,6 +1,7 @@
 {
   const S = window.SITE || {};
   const games = (S.games || []).filter(g => g && g.id && g.name);
+  games.forEach(g => { g.tab = g.tab || g.id; });
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const $ = id => document.getElementById(id);
   const ext = h => /^https?:/.test(h || "");
@@ -10,7 +11,7 @@
 
   // ---------- home cards ----------
   $("cards").innerHTML = games.map(g =>
-    '<a class="card" href="#' + esc(g.id) + '" style="--ac:' + esc(g.accent) + '">' +
+    '<a class="card" href="#' + esc(g.tab) + '" style="--ac:' + esc(g.accent) + '">' +
       '<img src="' + img(g, g.hero) + '" alt="" loading="lazy">' +
       '<span class="card-body"><b>' + esc(g.name) + "</b><span>" + esc(g.tagline) + '</span><em>' + esc(g.status) + "</em></span></a>"
   ).join("") + (S.soon || []).map(s =>
@@ -22,7 +23,7 @@
   $("gamepanels").innerHTML = games.map(g => {
     const pics = (g.pictures || []).filter(p => p && p.file);
     const news = (g.news || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    return '<div class="panel game" id="' + esc(g.id) + '" data-panel="' + esc(g.id) + '" style="--ac:' + esc(g.accent) + '" hidden>' +
+    return '<div class="panel game" id="' + esc(g.tab) + '" data-panel="' + esc(g.tab) + '" style="--ac:' + esc(g.accent) + '" hidden>' +
       '<section class="ghero"><img class="ghero-img" src="' + img(g, g.hero) + '" alt="">' +
         '<div class="ghero-copy"><h1 class="logo">' + esc(g.name) + '</h1><p class="tag">' + esc(g.tagline) + "</p>" +
         '<span class="badge">' + esc(g.status) + "</span>" +
@@ -47,8 +48,21 @@
         "<div><h2 class=\"head\">What's new</h2>" + (news.length ? '<ul class="news">' + news.map(n =>
           "<li><em>" + esc(n.tag) + " · " + fmtDate(n.date) + "</em><b>" + esc(n.title) + "</b><span>" + esc(n.body) + "</span></li>").join("") + "</ul>"
           : '<p class="quiet">News for testers shows up in the launcher, next to the Play button.</p>') +
-      "</div></div></section></div>";
+      "</div></div></section>" +
+      (g.support && S.donate ? '<section class="band"><div class="wrap support"><div><h2 class="head">Support ' + esc(g.name) + '</h2><p class="lead">' + esc(g.support) + "</p>" +
+        '<p class="fine soft">Donating is optional and doesn\'t unlock anything in the game.</p></div>' +
+        '<a class="btn" data-donate href="' + esc(S.donate) + '">Donate with PayPal</a></div></section>' : "") +
+      "</div>";
   }).join("");
+
+  // ---------- donations ----------
+  if (S.donate) document.querySelectorAll("[data-donate]").forEach(a => { a.href = S.donate; });
+  // PayPal sends donors back to /?thanks=1. Say thank you, then tidy the address (PayPal can add payment details to it).
+  if (new URLSearchParams(location.search).has("thanks")) {
+    $("thanks").hidden = false;
+    $("thanksx").addEventListener("click", () => { $("thanks").hidden = true; });
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
 
   // ---------- launcher tab ----------
   const L = S.launcher || {};
@@ -56,12 +70,12 @@
   if (L.size) $("dlsize").textContent = L.size;
   if (L.version) $("dlver").textContent = L.version;
   $("inlist").innerHTML = games.map(g =>
-    '<li style="--ac:' + esc(g.accent) + '"><a href="#' + esc(g.id) + '"><b>' + esc(g.name) + "</b><span>" + esc(g.status) + "</span></a></li>").join("");
+    '<li style="--ac:' + esc(g.accent) + '"><a href="#' + esc(g.tab) + '"><b>' + esc(g.name) + "</b><span>" + esc(g.status) + "</span></a></li>").join("");
   $("upd").textContent = S.updated || "";
 
   // ---------- galleries ----------
   document.querySelectorAll(".game").forEach(panel => {
-    const g = games.find(x => x.id === panel.dataset.panel);
+    const g = games.find(x => x.tab === panel.dataset.panel);
     const pics = (g.pictures || []).filter(p => p && p.file);
     const stage = panel.querySelector(".stage");
     if (!stage) return;
@@ -98,6 +112,8 @@
   const route = () => {
     let h = "";
     try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken link: show Home */ }
+    const renamed = games.find(g => (g.oldTabs || []).includes(h));    // a link from before a game got a new name
+    if (renamed) { h = renamed.tab; history.replaceState(null, "", "#" + h); }
     let target = panels.find(p => p.id === h);
     let anchor = null;
     if (!target) {
@@ -106,7 +122,7 @@
     }
     panels.forEach(p => { p.hidden = p !== target; });
     tabs.forEach(a => { if (a.dataset.tab === target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const g = games.find(x => x.id === target.id);
+    const g = games.find(x => x.tab === target.id);
     document.title = g ? g.name + " · Haybale Games" : target.id === "launcher" ? "Launcher · Haybale Games" : "Haybale Games";
     if (anchor && anchor !== target) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
