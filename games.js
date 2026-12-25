@@ -86,14 +86,14 @@ window.SITE = {
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
       play: { label: "Play in your browser", href: "https://farm.homegrowndiner.com/" },
       about: [
-        { head: "Grow real food", line: "Everyone in Slop Town eats gloop. Plant the Open Farms and sell the good stuff at the Big Market." },
+        { head: "Grow real food", line: "Everyone in Hayhem City eats gloop. Plant the Open Farms and sell the good stuff at the Big Market." },
         { head: "Guard your cash", line: "Bank it before the Bandits find it, pop the crows and smash the Gem Piñata." },
         { head: "Wreck the town", line: "Race buggies, beat the arcade and blow up the Mega Mixer with your neighbors." }
       ],
       how: [
         "Press Play: it opens right in your browser, no download.",
         "On a phone or tablet it works the same, in Safari or Chrome.",
-        "Type a first and last name, and you're in Slop Town."
+        "Type a first and last name, and you're in Hayhem City."
       ],
       cast: [
         { file: "playera.png", name: "You" }, { file: "clover.png", name: "Clover" }, { file: "nana.png", name: "Nana" },
@@ -105,7 +105,7 @@ window.SITE = {
           body: "Build a house, plant crops, and try not to get arrested." }
       ],
       pictures: [
-        { file: "town-square.jpg", caption: "Slop Town square" },
+        { file: "town-square.jpg", caption: "Hayhem City square" },
         { file: "open-farms.jpg",  caption: "The Open Farms" },
         { file: "race.jpg",    caption: "Gravy Gulch Run" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
