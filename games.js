@@ -81,10 +81,10 @@ window.SITE = {
       accent: "#ff5fa2",
       folder: "slop",
       castFolder: "slop",
-      hero: "town-square-2.jpg",
+      hero: "town-square.jpg",
       status: "Free to play now",
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
-      play: { label: "Play in your browser", href: "https://farm.homegrowndiner.com/" },
+      play: { label: "Play in your browser", href: "https://hayhem.haybalegames.com/" },
       more: { label: "Get the launcher", href: "#launcher" },
       about: [
         { head: "Grow real food", line: "Everyone in Hayhem City eats gloop. Plant the Open Farms and sell the good stuff at the Big Market." },
@@ -107,9 +107,9 @@ window.SITE = {
           body: "Build a house, plant crops, and try not to get arrested." }
       ],
       pictures: [
-        { file: "town-square-2.jpg", caption: "Hayhem City square" },
+        { file: "town-square.jpg", caption: "Hayhem City square" },
         { file: "open-farms.jpg",  caption: "The Open Farms" },
-        { file: "race.jpg",    caption: "Gravy Gulch Run" },
+        { file: "race.jpg",    caption: "Racing out of town" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
         { file: "arcade.jpg",  caption: "Pixel Barn Arcade" }
       ],

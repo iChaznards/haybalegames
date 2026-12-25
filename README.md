@@ -26,7 +26,7 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 - `style.css` colours, fonts, layout
 - `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#hayhem` etc. in the address)
 - `games.js` the list you edit
-- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher-2.png` the launcher
+- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher.png` the launcher
 - `privacy.html` privacy page
 - `CNAME` tells GitHub Pages the site's address (haybalegames.com)
 
