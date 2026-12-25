@@ -4,7 +4,9 @@
 //
 //  Each game below gets its own tab. Keep the same "id" as in
 //  catalog.json (apps.homegrowndiner.com), so the site and the
-//  launcher talk about the same game.
+//  launcher talk about the same game. "tab" is the name in the
+//  web address (#hayhem) when it should be another one, and
+//  "oldTabs" are earlier names that still open it.
 //
 //  New screenshot?  Put it in images/<folder>/ (JPG, about
 //                   1600 px wide) and add a line to "pictures".
@@ -72,9 +74,10 @@ window.SITE = {
       ]
     },
     {
-      id: "slop-to-farm",
-      name: "Slop to Farm",
-      tagline: "A chaotic farm-city where everyone is your neighbor.",
+      id: "slop-to-farm",          // the launcher's name for it, from before it was called Hayhem: keep it
+      tab: "hayhem", oldTabs: ["slop-to-farm"],
+      name: "Hayhem",
+      tagline: "Farm hard. Cause chaos. Take over the city.",
       accent: "#ff5fa2",
       folder: "slop",
       castFolder: "slop",
@@ -83,14 +86,14 @@ window.SITE = {
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
       play: { label: "Play in your browser", href: "https://farm.homegrowndiner.com/" },
       about: [
-        { head: "Grow real food", line: "Everyone in Slop Town eats slop. Plant the Open Farms and sell the good stuff at the Big Market." },
+        { head: "Grow real food", line: "Everyone in Hayhem City eats gloop. Plant the Open Farms and sell the good stuff at the Big Market." },
         { head: "Guard your cash", line: "Bank it before the Bandits find it, pop the crows and smash the Gem Piñata." },
         { head: "Wreck the town", line: "Race buggies, beat the arcade and blow up the Mega Mixer with your neighbors." }
       ],
       how: [
         "Press Play: it opens right in your browser, no download.",
         "On a phone or tablet it works the same, in Safari or Chrome.",
-        "Type a first and last name, and you're in Slop Town."
+        "Type a first and last name, and you're in Hayhem City."
       ],
       cast: [
         { file: "playera.png", name: "You" }, { file: "clover.png", name: "Clover" }, { file: "nana.png", name: "Nana" },
@@ -102,13 +105,13 @@ window.SITE = {
           body: "Build a house, plant crops, and try not to get arrested." }
       ],
       pictures: [
-        { file: "town-square.jpg", caption: "Slop Town square" },
+        { file: "town-square.jpg", caption: "Hayhem City square" },
         { file: "open-farms.jpg",  caption: "The Open Farms" },
         { file: "race.jpg",    caption: "Gravy Gulch Run" },
         { file: "cannery.jpg", caption: "The Mega Mixer" },
         { file: "arcade.jpg",  caption: "Pixel Barn Arcade" }
       ],
-      support: "Slop to Farm is free to play. If you're having fun, you can chip in to help us keep adding to it."
+      support: "Hayhem is free to play. If you're having fun, you can chip in to help us keep adding to it."
     },
     {
       id: "homegrown-diner-test",
