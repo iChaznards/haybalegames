@@ -23,10 +23,10 @@ window.SITE = {
   updated: "December 2026",
 
   launcher: {
-    version: "1.2.0",
+    version: "1.6.0",
     // The launcher lives on homegrowndiner.com so it keeps updating itself from there.
     setup: "https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe",
-    size: "about 240 KB"
+    size: "about 250 KB"
   },
 
   // Every Donate button on the site opens this PayPal page. A game with "support" also gets one on its own tab.
@@ -85,6 +85,7 @@ window.SITE = {
       status: "Free to play now",
       platforms: ["Web browser", "Phone and tablet", "Haybale Games launcher"],
       play: { label: "Play in your browser", href: "https://hayhem.haybalegames.com/" },
+      more: { label: "Get the launcher", href: "#launcher" },
       about: [
         { head: "Grow real food", line: "Everyone in Hayhem City eats gloop. Plant the Open Farms and sell the good stuff at the Big Market." },
         { head: "Guard your cash", line: "Bank it before the Bandits find it, pop the crows and smash the Gem Piñata." },
@@ -93,7 +94,8 @@ window.SITE = {
       how: [
         "Press Play: it opens right in your browser, no download.",
         "On a phone or tablet it works the same, in Safari or Chrome.",
-        "Type a first and last name, and you're in Hayhem City."
+        "Or play it in its own window on Windows: get the launcher, pick Hayhem and press Install.",
+        "Sign in or play without an account, and you're in Hayhem City."
       ],
       cast: [
         { file: "playera.png", name: "You" }, { file: "clover.png", name: "Clover" }, { file: "nana.png", name: "Nana" },

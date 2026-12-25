@@ -15,7 +15,7 @@ Everything you change lives in **games.js**:
 - **Donate link:** change `donate` in games.js, and the two `data-donate` links in `index.html` (used if scripts are off).
   PayPal sends donors back to `haybalegames.com/?thanks=1`, which shows the thank-you message.
 - **Coming soon:** add it to `soon` for a card on the home tab.
-- **New launcher version:** change `launcher.version`. The download itself stays on homegrowndiner.com
+- **New launcher version:** change `launcher.version`, and take a new `images/launcher-3.png` if it looks different. The download itself stays on homegrowndiner.com
   (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
 
 Then commit and push; GitHub Pages republishes in a minute or two.

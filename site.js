@@ -110,7 +110,8 @@
   const panels = [...document.querySelectorAll(".panel")];
   const tabs = [...document.querySelectorAll("#tabs a")];
   const route = () => {
-    let h = decodeURIComponent(location.hash.slice(1));
+    let h = "";
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch { /* a broken link: show Home */ }
     const renamed = games.find(g => (g.oldTabs || []).includes(h));    // a link from before a game got a new name
     if (renamed) { h = renamed.tab; history.replaceState(null, "", "#" + h); }
     let target = panels.find(p => p.id === h);
@@ -128,6 +129,7 @@
     document.querySelector("#tabs [aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
   };
   addEventListener("hashchange", route);
+  $("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo(0, 0); });
   route();
 
   // ---------- home banner motion (off for reduced motion and while hidden) ----------
@@ -143,12 +145,13 @@
       const names = pan.dataset.reel.split(" ");
       const a = pan.querySelector("video.bg");
       const b = a.cloneNode(false);
-      ["autoplay", "poster", "src"].forEach(k => b.removeAttribute(k));
+      ["poster", "src"].forEach(k => b.removeAttribute(k));
       b.style.opacity = 0;
       a.after(b);
-      const r = {i: 0, cur: a, next: b, started: performance.now(), busy: false};
-      [a, b].forEach(v => { v.loop = false; v.removeAttribute("loop"); });
-      const prep = () => { r.next.autoplay = false; r.next.src = "video/" + names[(r.i + 1) % names.length] + ".mp4"; r.next.load(); };
+      const r = {i: 0, step: 1, cur: a, next: b, started: performance.now(), busy: false, ready: false};
+      // step: how far ahead the next clip is; more than 1 when clips in between wouldn't load
+      const prep = () => { r.next.preload = "auto"; r.next.src = "video/" + names[(r.i + r.step) % names.length] + ".mp4"; r.next.load(); };
+      r.start = () => { if (!r.ready && names.length > 1) { r.ready = true; prep(); } };
       const advance = () => {
         if (r.busy) return;
         r.busy = true;
@@ -156,7 +159,7 @@
         n.currentTime = 0;
         n.play().then(() => {
           n.style.opacity = 1; r.cur.style.opacity = 0;
-          r.next = r.cur; r.cur = n; r.i++; r.started = performance.now(); r.busy = false;
+          r.next = r.cur; r.cur = n; r.i += r.step; r.step = 1; r.started = performance.now(); r.busy = false;
           setTimeout(prep, 900);
         }).catch(() => { r.busy = false; r.cur.currentTime = 0; r.cur.play().catch(() => {}); });
       };
@@ -164,7 +167,10 @@
         if (v !== r.cur) return;
         if (performance.now() - r.started < MIN) { v.currentTime = 0; v.play().catch(() => {}); } else advance();
       }));
-      if (names.length > 1) prep();
+      [a, b].forEach(v => v.addEventListener("error", () => {
+        if (v === r.cur) advance();
+        else if (r.step < names.length - 1) { r.step++; prep(); }
+      }));
       return r;
     });
     const dots = [...box.children], bgs = [...hero.querySelectorAll(".bg")], rays = [...hero.querySelectorAll(".rays")], chs = [...hero.querySelectorAll(".ch")];
@@ -184,7 +190,7 @@
     const run = () => {
       cancelAnimationFrame(raf);
       const on = !still.matches && visible && !hero.closest("[hidden]");
-      reels.forEach(r => { r.next.pause(); if (on) r.cur.play().catch(() => {}); else r.cur.pause(); });
+      reels.forEach(r => { r.next.pause(); if (on) { r.start(); r.cur.play().catch(() => {}); } else r.cur.pause(); });
       if (on) raf = requestAnimationFrame(loop); else frame(0);
     };
     new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }).observe(hero);
