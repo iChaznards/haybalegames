@@ -44,7 +44,7 @@ window.SITE = {
       status: "Testers now",
       platforms: ["Windows", "Haybale Games launcher"],
       play: { label: "Get the launcher", href: "#launcher" },
-      more: { label: "homegrowndiner.com", href: "https://homegrowndiner.com/" },
+      more: { label: "Visit the website", href: "https://haybaleadventures.haybalegames.com/" },
       about: [
         { head: "Grow", line: "Tend the fields through every season." },
         { head: "Cook", line: "Turn the harvest into something good." },
