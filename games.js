@@ -34,8 +34,9 @@ window.SITE = {
 
   games: [
     {
-      id: "homegrown-diner",
-      name: "Homegrown Diner",
+      id: "homegrown-diner",       // the launcher's name for it, from before it was called Haybale Adventures: keep it
+      tab: "haybale-adventures", oldTabs: ["homegrown-diner"],
+      name: "Haybale Adventures",
       tagline: "Grow it, cook it, serve it.",
       accent: "#ffb627",
       folder: "diner",
@@ -51,7 +52,7 @@ window.SITE = {
       ],
       how: [
         "Download the Haybale Games launcher for Windows.",
-        "Pick Homegrown Diner on the left.",
+        "Pick Haybale Adventures on the left.",
         "Testers type their access code, then press Install and Play."
       ],
       news: [
