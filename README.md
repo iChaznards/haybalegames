@@ -15,7 +15,7 @@ Everything you change lives in **games.js**:
 - **Donate link:** change `donate` in games.js, and the two `data-donate` links in `index.html` (used if scripts are off).
   PayPal sends donors back to `haybalegames.com/?thanks=1`, which shows the thank-you message.
 - **Coming soon:** add it to `soon` for a card on the home tab.
-- **New launcher version:** change `launcher.version`, and take a new `images/launcher-3.png` if it looks different. The download itself stays on homegrowndiner.com
+- **New launcher version:** change `launcher.version`, and take a new `images/launcher.png` if it looks different. The download itself stays on homegrowndiner.com
   (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
 
 Then commit and push; GitHub Pages republishes in a minute or two.
@@ -49,7 +49,7 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 ## Home banner scenes
 
 Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
-`.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). Homegrown Diner
-clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
+`.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). The left half is the
+Homegrown Diner Remake: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
 Hayhem project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
 file name, so nobody keeps seeing the old one from their browser's cache.
