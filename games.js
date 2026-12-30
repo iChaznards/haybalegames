@@ -40,7 +40,7 @@ window.SITE = {
       tagline: "Grow it, cook it, serve it.",
       accent: "#ffb627",
       folder: "diner",
-      hero: "hero.jpg",
+      hero: "hero.jpg", heroPhone: "hero-phone.jpg",   // the tall one shows on phones
       status: "Testers now",
       platforms: ["Windows", "Haybale Games launcher"],
       play: { label: "Get the launcher", href: "#launcher" },
