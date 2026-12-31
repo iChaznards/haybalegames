@@ -52,8 +52,8 @@ window.SITE = {
       ],
       how: [
         "Download the Haybale Games launcher for Windows.",
-        "Pick Haybale Adventures on the left.",
-        "Testers type their access code, then press Install and Play."
+        "Testers type their access code at the bottom left and press Unlock.",
+        "Pick Haybale Adventures on the left, then press Install and Play."
       ],
       news: [
         { date: "2026-12-12", tag: "Dev diary", title: "The menu is set",
@@ -132,8 +132,8 @@ window.SITE = {
       ],
       how: [
         "Download the Haybale Games launcher for Windows.",
-        "Pick Homegrown Diner on the left and type your tester code.",
-        "Press Install, then Play. Updates download by themselves."
+        "Type your tester code at the bottom left and press Unlock.",
+        "Pick Homegrown Diner on the left, then press Install and Play. Updates download by themselves."
       ],
       cast: [
         { file: "farmer.png", name: "You" }, { file: "dog.png", name: "Your dog" }, { file: "bea.png", name: "Bea" },
