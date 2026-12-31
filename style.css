@@ -63,6 +63,8 @@ h1,h2,.mark,.btn,.badge,.top nav a,.card b,.steps b,.inlist b,.news b{font-famil
   -webkit-text-stroke:clamp(8px,1.3vw,16px) var(--brown);paint-order:stroke fill;text-shadow:0 clamp(5px,.8vw,10px) 0 rgba(30,15,5,.4)}
 .tag{margin:14px 0 0;font-weight:800;font-size:clamp(20px,2.6vw,30px);color:#fff;max-width:28ch;
   text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px rgba(0,30,70,.55)}
+.ages{margin:10px 0 0;font-weight:700;font-size:clamp(16px,1.6vw,19px);color:#fff;max-width:46ch;
+  text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 14px rgba(0,30,70,.7)}
 
 /* gingham trim */
 .gingham{height:30px;background-color:#fff;

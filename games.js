@@ -120,6 +120,7 @@ window.SITE = {
       id: "homegrown-diner-test",
       name: "Homegrown Diner",
       tagline: "The rebuilt Homegrown Diner, for testers.",
+      ages: "Recommended for ages 13 and up. Online play lets friends see each other's names and messages.",
       accent: "#5cb944",
       folder: "test",
       castFolder: "remake",
