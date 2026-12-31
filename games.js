@@ -40,7 +40,7 @@ window.SITE = {
       tagline: "Grow it, cook it, serve it.",
       accent: "#ffb627",
       folder: "diner",
-      hero: "hero.jpg",
+      hero: "hero.jpg", heroPhone: "hero-phone.jpg",   // the tall one shows on phones
       status: "Testers now",
       platforms: ["Windows", "Haybale Games launcher"],
       play: { label: "Get the launcher", href: "#launcher" },
@@ -118,7 +118,7 @@ window.SITE = {
     },
     {
       id: "homegrown-diner-test",
-      name: "Homegrown Diner Remake",
+      name: "Homegrown Diner",
       tagline: "The rebuilt Homegrown Diner, for testers.",
       accent: "#5cb944",
       folder: "test",
@@ -134,7 +134,7 @@ window.SITE = {
       ],
       how: [
         "Download the Haybale Games launcher for Windows.",
-        "Pick Homegrown Diner Remake on the left and type your tester code.",
+        "Pick Homegrown Diner on the left and type your tester code.",
         "Press Install, then Play. Updates download by themselves."
       ],
       cast: [
@@ -145,7 +145,7 @@ window.SITE = {
       ],
       news: [
         { date: "2026-12-21", tag: "Launcher", title: "Now in the launcher",
-          body: "Testers find it in launcher 1.2.0 as Homegrown Diner Remake. Type your access code next to it." }
+          body: "Testers find it in launcher 1.2.0 as Homegrown Diner. Type your access code next to it." }
       ],
       pictures: [
         { file: "morning-on-the-farm.jpg",     caption: "Morning on the farm" },

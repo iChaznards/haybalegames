@@ -24,7 +24,8 @@
     const pics = (g.pictures || []).filter(p => p && p.file);
     const news = (g.news || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     return '<div class="panel game" id="' + esc(g.tab) + '" data-panel="' + esc(g.tab) + '" style="--ac:' + esc(g.accent) + '" hidden>' +
-      '<section class="ghero"><img class="ghero-img" src="' + img(g, g.hero) + '" alt="">' +
+      '<section class="ghero"><picture>' + (g.heroPhone ? '<source media="(max-width:600px)" srcset="' + img(g, g.heroPhone) + '">' : "") +
+        '<img class="ghero-img' + (g.heroPhone ? " people" : "") + '" src="' + img(g, g.hero) + '" alt=""></picture>' +
         '<div class="ghero-copy"><h1 class="logo">' + esc(g.name) + '</h1><p class="tag">' + esc(g.tagline) + "</p>" +
         '<span class="badge">' + esc(g.status) + "</span>" +
         '<p class="cta">' + link(g.play, "btn") + link(g.more, "btn ghost") + "</p></div></section>" +

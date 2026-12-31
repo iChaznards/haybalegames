@@ -18,7 +18,7 @@ Everything you change lives in **games.js**:
 - **New launcher version:** change `launcher.version`, and take a new `images/launcher.png` if it looks different. The download itself stays on homegrowndiner.com
   (`downloads/HaybaleGamesSetup.exe`), because the launcher updates itself from there.
 
-Then commit and push; GitHub Pages republishes in a minute or two.
+Then commit and push to `main`; Cloudflare republishes in a minute or two.
 
 ## Files
 
@@ -28,17 +28,14 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 - `games.js` the list you edit
 - `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher.png` the launcher
 - `privacy.html` privacy page
-- `CNAME` tells GitHub Pages the site's address (haybalegames.com)
+- `404.html` shown for addresses that don't exist
+- `wrangler.jsonc` Cloudflare settings; `.assetsignore` lists the files that are not published
+- `worker/index.js` lets Safari and iPhones play the banner videos from Cloudflare
 
-## Going live on GitHub Pages
+## Hosting
 
-1. Buy `haybalegames.com` at any registrar (Cloudflare Registrar sells at cost).
-2. Make this repository **public** (Pages on a free account needs a public repo).
-3. Repo Settings > Pages: deploy from branch `main`, folder `/ (root)`. Custom domain: `haybalegames.com`.
-4. At the registrar's DNS page add:
-   - four `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - one `CNAME` record for `www` pointing to `ichaznards.github.io`
-5. When GitHub shows the domain as verified, tick **Enforce HTTPS** (can take up to a day to appear).
+Cloudflare Workers serves the site (Worker `haybalegames-site`). It is connected to this repository, so a push to `main`
+publishes by itself. Each file can be at most 25 MB.
 
 ## Link preview card
 
@@ -50,6 +47,6 @@ Then commit and push; GitHub Pages republishes in a minute or two.
 
 Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
 `.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). The left half is the
-Homegrown Diner Remake: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
+Homegrown Diner: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
 Hayhem project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
 file name, so nobody keeps seeing the old one from their browser's cache.
