@@ -47,6 +47,6 @@ publishes by itself. Each file can be at most 25 MB.
 
 Each half of the home banner plays its game's clips from `video/` in turn (the `data-reel` list on the
 `.pan` link in `index.html`; site.js crossfades and shows each for at least 5 seconds). The left half is the
-Homegrown Diner Remake: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
+Homegrown Diner: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
 Hayhem project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
 file name, so nobody keeps seeing the old one from their browser's cache.
