@@ -19,7 +19,7 @@ html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,.mark,.btn,.badge,.top nav a,.card b,.steps b,.inlist b,.news b{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
+h1,h2,.mark,.btn,.badge,.top nav a,.games summary,.card b,.steps b,.inlist b,.news b{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
 .scroll{overflow-x:auto}.scroll a{flex:none}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -28,17 +28,29 @@ h1,h2,.mark,.btn,.badge,.top nav a,.card b,.steps b,.inlist b,.news b{font-famil
 [hidden]{display:none!important}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;
   padding:8px max(5vw,16px);background:linear-gradient(90deg,#6e3b2a,var(--red) 50%,#d9824a);color:#fff;box-shadow:0 3px 0 var(--red-dk)}
 .mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:22px;text-decoration:none;color:var(--cream);white-space:nowrap;
   -webkit-text-stroke:5px var(--brown);paint-order:stroke fill}
 .top nav{display:flex;gap:8px;padding:6px 2px 8px;margin-left:auto}
-.top nav a{font-weight:600;font-size:17px;line-height:1;text-decoration:none;padding:8px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;
+.top nav>a,.games summary{font-weight:600;font-size:17px;line-height:1;text-decoration:none;padding:8px 16px;border-radius:999px;min-height:44px;display:flex;align-items:center;
   background:rgba(255,244,207,.16);color:#fff;border:3px solid transparent}
-.top nav a:hover{background:rgba(255,244,207,.3)}
-.top nav a[aria-current]{background:var(--cream);color:var(--brown);border-color:var(--brown);box-shadow:0 4px 0 var(--brown)}
+.top nav>a:hover,.games summary:hover{background:rgba(255,244,207,.3)}
+.top nav>a[aria-current],.games.here summary{background:var(--cream);color:var(--brown);border-color:var(--brown);box-shadow:0 4px 0 var(--brown)}
 .top nav a.get:not([aria-current]){background:var(--hay);color:var(--brown);border-color:var(--brown)}
-.top nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top nav a:focus-visible,.games summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.games{position:relative}
+.games summary{list-style:none;cursor:pointer;gap:8px;user-select:none}
+.games summary::-webkit-details-marker{display:none}
+.games summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px;transition:rotate .15s}
+.games[open] summary::after{rotate:225deg;translate:0 2px}
+.games .menu{position:absolute;top:calc(100% + 10px);left:0;z-index:6;min-width:250px;display:grid;gap:4px;padding:8px;background:var(--cream);color:var(--brown);
+  border:4px solid var(--brown);border-radius:18px;box-shadow:0 8px 0 var(--brown)}
+.games .menu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border-radius:12px;font-weight:600;font-size:19px;text-decoration:none;white-space:nowrap}
+.games .menu a::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--ac);border:2px solid var(--brown)}
+.games .menu a:hover{background:#ffe7a0}
+.games .menu a[aria-current]{background:var(--hay)}
+.games .menu a:focus-visible{outline-color:var(--red);outline-offset:-3px}
 
 /* buttons */
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
@@ -205,12 +217,12 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 
 @media (max-width:860px){
   .top{flex-wrap:wrap;gap:0;padding-block:6px 0}
   .top nav{margin-left:0;width:100%}
-  .top nav a{padding:8px 12px;font-size:16px}
+  .top nav>a,.games summary{padding:8px 16px}
   .launch,.two{grid-template-columns:minmax(0,1fr)}
   .trio,.steps{grid-template-columns:minmax(0,1fr)}
   .nav{width:44px;height:44px;font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (prefers-reduced-motion:reduce){.card,.games summary::after{transition:none}}
 
 /* privacy page */
 .legal .wrap{max-width:780px}

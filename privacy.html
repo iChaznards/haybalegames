@@ -12,12 +12,17 @@
 <body>
 <header class="top">
   <a class="mark" href="index.html#home"><img src="favicon.png" alt="" width="34" height="34">Haybale Games</a>
-  <nav class="scroll" aria-label="Games">
+  <nav aria-label="Main">
     <a href="index.html#home">Home</a>
-    <a href="index.html#homegrown-diner">Homegrown Diner</a>
-    <a href="index.html#hayhem">Hayhem</a>
-    <a href="index.html#haybale-adventures">Haybale Adventures</a>
-    <a href="index.html#tram-out">Tram Out</a>
+    <details class="games">
+      <summary>Games</summary>
+      <div class="menu">
+        <a href="index.html#homegrown-diner" style="--ac:#5cb944">Homegrown Diner</a>
+        <a href="index.html#hayhem" style="--ac:#ff5fa2">Hayhem</a>
+        <a href="index.html#haybale-adventures" style="--ac:#ffb627">Haybale Adventures</a>
+        <a href="index.html#tram-out" style="--ac:#ff6b4a">Tram Out</a>
+      </div>
+    </details>
     <a href="index.html#launcher" class="get">Launcher</a>
   </nav>
 </header>
@@ -109,5 +114,6 @@
     <a href="index.html#home">Back to the site</a>
   </div>
 </footer>
+<script src="nav.js"></script>
 </body>
 </html>

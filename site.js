@@ -137,11 +137,11 @@
     panels.forEach(p => { p.hidden = p !== target; });
     films.forEach(v => { if (!target.contains(v)) v.pause(); });
     tabs.forEach(a => { if (a.dataset.tab === target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelector(".top .games").classList.toggle("here", games.some(x => x.tab === target.id));
     const g = games.find(x => x.tab === target.id);
     document.title = g ? g.name + " · Haybale Games" : target.id === "launcher" ? "Launcher · Haybale Games" : "Haybale Games";
     if (anchor && anchor !== target) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
-    document.querySelector("#tabs [aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
   };
   addEventListener("hashchange", route);
   $("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo(0, 0); });

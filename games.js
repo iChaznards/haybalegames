@@ -25,7 +25,7 @@
 //  "launcher": true  lists the game on the Launcher tab.
 
 window.SITE = {
-  "updated": "December 2026",
+  "updated": "January 2027",
   "launcher": {
     "version": "1.7.0",
     "setup": "https://homegrowndiner.com/downloads/HaybaleGamesSetup.exe",
@@ -326,7 +326,7 @@ window.SITE = {
         }
       ],
       "support": "Hayhem is free to play. If you're having fun, you can chip in to help us keep adding to it.",
-      "trailer": "hayhem-trailer-1",
+      "trailer": "hayhem-trailer-2",
       "launcher": true
     },
     {
@@ -337,7 +337,7 @@ window.SITE = {
       "folder": "haybale",
       "hero": "hero.jpg",
       "heroPhone": "hero-phone.jpg",
-      "trailer": "haybale-adventures-trailer-1",
+      "trailer": "haybale-adventures-trailer-2",
       "status": "In the making",
       "platforms": [
         "PC",
@@ -375,7 +375,7 @@ window.SITE = {
           "caption": "Facing the Straw King"
         },
         {
-          "file": "on-the-road.jpg",
+          "file": "suited-up.jpg",
           "caption": "Suited up in milk cans"
         },
         {
