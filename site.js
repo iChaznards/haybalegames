@@ -13,7 +13,7 @@
   $("cards").innerHTML = games.map(g =>
     '<a class="card" href="#' + esc(g.tab) + '" style="--ac:' + esc(g.accent) + '">' +
       '<img src="' + img(g, g.hero) + '" alt="" loading="lazy">' +
-      '<span class="card-body"><b>' + esc(g.name) + "</b><span>" + esc(g.tagline) + '</span><em>' + esc(g.status) + "</em></span></a>"
+      '<span class="card-body"><b>' + esc(g.name) + "</b><span>" + esc(g.tagline) + '</span><em>' + esc(g.status) + "</em></span>" + (g.trailer ? '<span class="has-film">&#9654; Trailer</span>' : "") + "</a>"
   ).join("") + (S.soon || []).map(s =>
     '<div class="card soon" style="--ac:' + esc(s.accent) + '"><span class="card-art" aria-hidden="true"><svg viewBox="0 0 220 170"><use href="#bale"/></svg></span>' +
       '<span class="card-body"><b>' + esc(s.name) + "</b><span>" + esc(s.tagline) + "</span><em>Coming soon</em></span></div>"
@@ -25,10 +25,13 @@
     const news = (g.news || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     return '<div class="panel game" id="' + esc(g.tab) + '" data-panel="' + esc(g.tab) + '" style="--ac:' + esc(g.accent) + '" hidden>' +
       '<section class="ghero"><picture>' + (g.heroPhone ? '<source media="(max-width:600px)" srcset="' + img(g, g.heroPhone) + '">' : "") +
-        '<img class="ghero-img' + (g.heroPhone ? " people" : "") + '" src="' + img(g, g.hero) + '" alt=""></picture>' +
+        '<img class="ghero-img' + (g.heroPhone ? " people" : "") + '" src="' + img(g, g.hero) + '"' + (g.heroPosition ? ' style="object-position:' + esc(g.heroPosition) + '"' : "") + ' alt=""></picture>' +
         '<div class="ghero-copy"><h1 class="logo">' + esc(g.name) + '</h1><p class="tag">' + esc(g.tagline) + "</p>" + (g.ages ? '<p class="ages">' + esc(g.ages) + "</p>" : "") +
         '<span class="badge">' + esc(g.status) + "</span>" +
         '<p class="cta">' + link(g.play, "btn") + link(g.more, "btn ghost") + "</p></div></section>" +
+      (g.trailer ? '<section class="band film-band" id="' + esc(g.tab) + '-trailer"><div class="wrap"><div class="film">' +
+        '<video src="video/' + esc(g.trailer) + '.mp4" poster="video/' + esc(g.trailer) + '.jpg" preload="none" playsinline aria-label="' + esc(g.name) + ' trailer"></video>' +
+        '<button type="button" aria-label="Play the ' + esc(g.name) + ' trailer, with music"><span aria-hidden="true">&#9654;</span></button></div></div></section>' : "") +
       '<section class="band acc"><div class="wrap trio">' + (g.about || []).map(a =>
         '<div class="pillar"><h2>' + esc(a.head) + "</h2><p>" + esc(a.line) + "</p></div>").join("") + "</div></section>" +
       ((g.cast || []).length ? '<section class="band cast-band"><div class="wrap"><h2 class="head">Meet the folks</h2><ul class="cast">' +
@@ -43,9 +46,9 @@
         '<div class="strip">' + pics.map((p, i) =>
           '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="' + esc(p.caption) + '"><img src="' + img(g, p.file) + '" alt="" loading="lazy"></button>').join("") +
         "</div></div></section>" : "") +
-      '<section class="band hay"><div class="wrap two"><div><h2 class="head">How to play</h2><ol class="how">' +
+      '<section class="band hay"><div class="wrap' + ((g.how || []).length ? ' two' : "") + '">' + (!(g.how || []).length ? "" : '<div><h2 class="head">How to play</h2><ol class="how">' +
         (g.how || []).map(h => "<li>" + esc(h) + "</li>").join("") + '</ol><p class="plats">' +
-        (g.platforms || []).map(p => "<span>" + esc(p) + "</span>").join("") + "</p>" + link(g.play, "btn") + "</div>" +
+        (g.platforms || []).map(p => "<span>" + esc(p) + "</span>").join("") + "</p>" + link(g.play, "btn") + "</div>") +
         "<div><h2 class=\"head\">What's new</h2>" + (news.length ? '<ul class="news">' + news.map(n =>
           "<li><em>" + esc(n.tag) + " · " + fmtDate(n.date) + "</em><b>" + esc(n.title) + "</b><span>" + esc(n.body) + "</span></li>").join("") + "</ul>"
           : '<p class="quiet">News for testers shows up in the launcher, next to the Play button.</p>') +
@@ -70,9 +73,19 @@
   if (L.setup) $("dl").href = L.setup;
   if (L.size) $("dlsize").textContent = L.size;
   if (L.version) $("dlver").textContent = L.version;
-  $("inlist").innerHTML = games.map(g =>
+  $("inlist").innerHTML = games.filter(g => g.launcher).map(g =>
     '<li style="--ac:' + esc(g.accent) + '"><a href="#' + esc(g.tab) + '"><b>' + esc(g.name) + "</b><span>" + esc(g.status) + "</span></a></li>").join("");
   $("upd").textContent = S.updated || "";
+
+  // ---------- trailers (nothing loads or plays until someone presses play, and only one plays at a time) ----------
+  const films = [...document.querySelectorAll(".film video")];
+  films.forEach(v => {
+    const b = v.nextElementSibling;
+    v.volume = .6;
+    b.addEventListener("click", () => { v.controls = true; v.focus(); v.play().catch(() => {}); });
+    v.addEventListener("play", () => { b.hidden = true; films.forEach(o => { if (o !== v) o.pause(); }); });
+    v.addEventListener("ended", () => { if (!document.fullscreenElement) { v.controls = false; v.load(); b.hidden = false; } });
+  });
 
   // ---------- galleries ----------
   document.querySelectorAll(".game").forEach(panel => {
@@ -122,6 +135,7 @@
       target = (anchor && anchor.closest(".panel")) || panels[0];
     }
     panels.forEach(p => { p.hidden = p !== target; });
+    films.forEach(v => { if (!target.contains(v)) v.pause(); });
     tabs.forEach(a => { if (a.dataset.tab === target.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     const g = games.find(x => x.tab === target.id);
     document.title = g ? g.name + " · Haybale Games" : target.id === "launcher" ? "Launcher · Haybale Games" : "Haybale Games";

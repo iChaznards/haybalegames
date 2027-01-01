@@ -17,6 +17,13 @@ export default {
       return new Response(res.body, { status: 200, headers: out });
     }
 
+    // "From the start to the end" is what players ask for first: pass the file straight through instead of holding it in memory.
+    const total = Number(res.headers.get("Content-Length"));
+    if (total && m[1] && Number(m[1]) === 0 && (!m[2] || Number(m[2]) >= total - 1)) {
+      out.set("Content-Range", `bytes 0-${total - 1}/${total}`);
+      return new Response(res.body, { status: 206, headers: out });
+    }
+
     const body = await res.arrayBuffer();
     const size = body.byteLength;
     const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));

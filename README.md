@@ -1,7 +1,7 @@
 # Haybale Games website
 
 The studio site for haybalegames.com: a plain static site (no build step). Open `index.html` in a browser to see it.
-It has a tab for each game in the Haybale Games launcher plus a Launcher tab with the Windows download.
+It has a tab for each game plus a Launcher tab with the Windows download.
 
 ## Updating it
 
@@ -11,6 +11,9 @@ Everything you change lives in **games.js**:
 - **New game:** copy a whole game block, change the words and its `folder`. Use the same `id` as in the launcher's
   `catalog.json` (hayride-launcher `phone/catalog.json`, served at apps.homegrowndiner.com). A tab appears by itself, but
   also add a link for it in the `<nav>` of `index.html` and `privacy.html`.
+- **Trailer:** put `video/<name>-trailer-<number>.mp4` (H.264, 30 fps, under 25 MB, about -15 LUFS) and a poster `.jpg` with the same
+  name in `video/`, then set that game's `trailer`. Use a new number for every new version, because browsers keep the old file.
+  Trailers only load and play when someone presses play. Music must be our own or free to use (see "Trailer music").
 - **News:** add a line to that game's `news` (newest shows first).
 - **Donate link:** change `donate` in games.js, and the two `data-donate` links in `index.html` (used if scripts are off).
   PayPal sends donors back to `haybalegames.com/?thanks=1`, which shows the thank-you message.
@@ -26,7 +29,7 @@ Then commit and push to `main`; Cloudflare republishes in a minute or two.
 - `style.css` colours, fonts, layout
 - `site.js` builds the game tabs, cards and galleries from games.js and switches tabs (`#hayhem` etc. in the address)
 - `games.js` the list you edit
-- `images/diner`, `images/slop`, `images/test` screenshots; `images/launcher.png` the launcher
+- `images/test` (Homegrown Diner), `images/slop` (Hayhem), `images/haybale`, `images/tram` screenshots; `images/launcher.png` the launcher
 - `privacy.html` privacy page
 - `404.html` shown for addresses that don't exist
 - `wrangler.jsonc` Cloudflare settings; `.assetsignore` lists the files that are not published
@@ -50,3 +53,10 @@ Each half of the home banner plays its game's clips from `video/` in turn (the `
 Homegrown Diner: its clips are cut from the remake trailer; Hayhem clips are recorded in the game (Godot 4.8, `godot/tests/banner_film.tscn` in the
 Hayhem project; its `godot/docs/BANNER.md` says how to film and encode them). Give a changed clip a new
 file name, so nobody keeps seeing the old one from their browser's cache.
+
+## Trailer music
+
+- Homegrown Diner: "Apple Cider" by Zane Little Music (CC0), from the game.
+- Hayhem: "Hay, Dance!", our own, from the game.
+- Haybale Adventures: written for the teaser; played with the FluidR3 sound set (MIT).
+- Tram Out: our own, from the game's Steam trailer.
